@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="nebula" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="55%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#ffffff"/>
+  <!-- Rocket Flame -->
+  <path d="M54 96 L64 118 L74 96 Z" fill="url(#flame)"/>
+  <!-- Rocket Fins -->
+  <path d="M40 72 L24 94 L44 88 Z" fill="#ec4899"/>
+  <path d="M88 72 L104 94 L84 88 Z" fill="#06b6d4"/>
+  <!-- Rocket Body -->
+  <path d="M64 14 C84 32 90 60 84 90 L44 90 C38 60 44 32 64 14 Z" fill="url(#nebula)"/>
+  <!-- Camera Lens Window -->
+  <circle cx="64" cy="56" r="18" fill="#0f172a" stroke="#ffffff" stroke-width="4"/>
+  <circle cx="64" cy="56" r="11" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5"/>
+  <circle cx="64" cy="56" r="5" fill="#06b6d4"/>
+  <circle cx="69" cy="51" r="2.5" fill="#ffffff" opacity="0.9"/>
+</svg>

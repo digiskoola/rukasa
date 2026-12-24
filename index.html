@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RuangKasa Booth — Photobooth Touchscreen</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Smooth Nebula Aurora Background -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+    <div class="aurora-blob blob-4"></div>
+    <div class="aurora-sheen"></div>
+  </div>
+
+  <!-- Shutter Flash Overlay -->
+  <div id="flash-overlay" class="flash-overlay" aria-hidden="true"></div>
+
+  <!-- Main App Container -->
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand" id="btn-home-logo" role="button" tabindex="0" aria-label="Kembali ke awal">
+        <span class="brand-dot"></span>
+        <span class="brand-text">RuangKasa <strong>Booth</strong></span>
+      </div>
+      <div class="header-actions">
+        <div class="step-pill" id="step-indicator">Siap Memotret</div>
+        <button id="btn-admin-open" class="btn-chip" type="button" aria-label="Login Admin">Admin</button>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: START -->
+    <section id="screen-start" class="screen active">
+      <div class="glass-card hero-card">
+        <div class="badge-chip">Touchscreen Photobooth</div>
+        <h1 class="hero-title">
+          Abadikan Momen di<br />
+          <span class="gradient-text">RuangKasa Booth</span>
+        </h1>
+        <p class="hero-subtitle">
+          Pilih jumlah foto, sesuaikan template &amp; grid, atur posisi foto sesukamu dengan sentuhan, lalu simpan dan scan QR untuk unduh ke HP.
+        </p>
+        <div class="hero-actions">
+          <button id="btn-start" class="btn btn-primary btn-xl">
+            Mulai Sekarang
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="hero-features">
+          <span>📸 Countdown Otomatis</span>
+          <span>✨ Geser &amp; Tukar Foto</span>
+          <span>📲 Unduh via QR Code</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: CHOOSE PHOTO COUNT -->
+    <section id="screen-count" class="screen">
+      <div class="glass-card panel-card">
+        <div class="panel-header">
+          <h2>Pilih Banyak Foto</h2>
+          <p>Sentuh jumlah foto yang ingin kamu ambil dalam satu sesi.</p>
+        </div>
+        <div id="count-options" class="option-grid count-grid">
+          <button class="option-card count-card" data-count="2">
+            <span class="count-num">2</span>
+            <span class="count-label">Foto</span>
+            <span class="count-desc">Cepat &amp; simpel</span>
+          </button>
+          <button class="option-card count-card" data-count="3">
+            <span class="count-num">3</span>
+            <span class="count-label">Foto</span>
+            <span class="count-desc">Strip klasik</span>
+          </button>
+          <button class="option-card count-card selected" data-count="4">
+            <span class="count-num">4</span>
+            <span class="count-label">Foto</span>
+            <span class="count-desc">Paling favorit</span>
+          </button>
+          <button class="option-card count-card" data-count="6">
+            <span class="count-num">6</span>
+            <span class="count-label">Foto</span>
+            <span class="count-desc">Kolase lengkap</span>
+          </button>
+        </div>
+        <div class="panel-footer">
+          <button class="btn btn-secondary" data-nav="screen-start">Kembali</button>
+          <button id="btn-to-template" class="btn btn-primary">Lanjut Pilih Template</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: CHOOSE TEMPLATE & GRID -->
+    <section id="screen-template" class="screen">
+      <div class="glass-card panel-card wide-card">
+        <div class="panel-header">
+          <h2>Pilih Template &amp; Grid</h2>
+          <p id="template-subtitle">Menampilkan pilihan layout untuk 4 foto.</p>
+        </div>
+
+        <div class="section-sublabel">1. Pilihan Grid</div>
+        <div id="grid-options" class="option-grid grid-choices"></div>
+
+        <div class="section-sublabel">2. Warna &amp; Tema Template</div>
+        <div id="theme-options" class="option-grid theme-choices"></div>
+
+        <div class="panel-footer">
+          <button class="btn btn-secondary" data-nav="screen-count">Kembali</button>
+          <button id="btn-to-camera" class="btn btn-primary">Mulai Sesi Foto</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: CAMERA CAPTURE -->
+    <section id="screen-camera" class="screen">
+      <div class="glass-card camera-card">
+        <div class="camera-topbar">
+          <div class="progress-badge" id="camera-progress">Foto 1 dari 4</div>
+          <div class="camera-tools">
+            <button id="btn-switch-camera" class="btn-chip" type="button">🔄 Ganti Kamera</button>
+            <select id="camera-device-select" class="btn-chip hidden" aria-label="Pilih Lensa Kamera"></select>
+            <button id="btn-toggle-mirror" class="btn-chip active" type="button">Mirror: ON</button>
+            <button id="btn-upload-fallback" class="btn-chip" type="button">Upload / Tes Foto</button>
+            <input type="file" id="file-upload-input" accept="image/*" hidden />
+          </div>
+        </div>
+
+        <div class="camera-stage">
+          <video id="camera-video" autoplay playsinline muted class="mirrored"></video>
+          <div id="camera-placeholder" class="camera-placeholder hidden">
+            <p id="camera-error-msg">Kamera tidak terdeteksi atau izin ditolak.</p>
+            <button id="btn-retry-camera" class="btn btn-secondary" type="button">Coba Aktifkan Kamera</button>
+            <button id="btn-simulate-photo" class="btn btn-primary" type="button">Ambil Foto Simulasi</button>
+          </div>
+          <div id="countdown-overlay" class="countdown-overlay hidden">3</div>
+        </div>
+
+        <div class="camera-thumbs" id="camera-thumbs"></div>
+
+        <div class="camera-footer">
+          <button id="btn-camera-back" class="btn btn-secondary" type="button">Kembali</button>
+          <button id="btn-capture" class="btn btn-primary btn-shutter" type="button">
+            <span class="shutter-ring"></span>
+            Ambil Foto
+          </button>
+          <button id="btn-camera-skip-preview" class="btn btn-ghost hidden" type="button">Ke Preview</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: PREVIEW & EDIT (LONG-PRESS DRAG & TAP-TO-DELETE) -->
+    <section id="screen-preview" class="screen">
+      <div class="glass-card panel-card wide-card preview-card">
+        <div class="panel-header">
+          <h2>Preview &amp; Atur Foto</h2>
+          <p class="touch-hint">
+            <strong>Tahan lama &amp; geser</strong> foto untuk pindah posisi grid &bull;
+            <strong>Ketuk foto</strong> untuk hapus &bull;
+            <strong>Tambahkan stiker</strong> di panel kanan.
+          </p>
+        </div>
+
+        <div class="preview-workspace-split">
+          <div class="preview-canvas-col">
+            <div id="preview-frame" class="preview-frame">
+              <div id="preview-grid" class="preview-grid"></div>
+              <div id="admin-readonly-overlay-layer" class="admin-readonly-overlay-layer"></div>
+              <div id="sticker-layer" class="sticker-layer"></div>
+              <div class="preview-brand-footer">
+                <span id="preview-watermark-text">RuangKasa Booth</span>
+                <span id="preview-date"></span>
+              </div>
+            </div>
+            <div id="sticker-controls" class="sticker-controls hidden">
+              <span class="sticker-ctrl-label">Stiker terpilih:</span>
+              <button id="btn-sticker-smaller" class="btn-chip" type="button">Kecilkan (-)</button>
+              <button id="btn-sticker-bigger" class="btn-chip" type="button">Besarkan (+)</button>
+              <button id="btn-sticker-delete" class="btn-chip btn-chip-danger" type="button">Hapus</button>
+            </div>
+          </div>
+
+          <aside class="sticker-panel">
+            <div class="sticker-panel-header">
+              <h3>Stiker &amp; Emoticon</h3>
+              <p>Ketuk untuk tempel, geser di foto untuk atur posisi.</p>
+            </div>
+            <div class="sticker-tabs">
+              <button class="sticker-tab active" data-tab="emoji" type="button">Emoticon</button>
+              <button class="sticker-tab" data-tab="svg" type="button">SVG Keren</button>
+            </div>
+            <div id="sticker-palette-emoji" class="sticker-palette active"></div>
+            <div id="sticker-palette-svg" class="sticker-palette"></div>
+          </aside>
+        </div>
+
+        <div id="missing-alert" class="missing-alert hidden">
+          Ada <strong id="missing-count">0</strong> slot foto kosong. Silakan ambil foto ulang untuk melengkapi.
+        </div>
+
+        <div class="panel-footer">
+          <button id="btn-retake-missing" class="btn btn-secondary hidden" type="button">Ambil Foto Ulang</button>
+          <button id="btn-preview-back" class="btn btn-secondary" type="button">Ubah Template</button>
+          <button id="btn-finish-save" class="btn btn-primary" type="button">Selesai &amp; Simpan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: RESULT, SAVE & QR CODE -->
+    <section id="screen-result" class="screen">
+      <div class="glass-card panel-card wide-card result-card">
+        <div class="panel-header">
+          <div class="badge-chip success-chip">Foto Berhasil Disimpan!</div>
+          <h2>Scan Barcode / QR untuk Unduh</h2>
+          <p>Foto sudah otomatis disimpan ke perangkat ini. Scan QR di samping untuk mengunduh ke HP kamu.</p>
+        </div>
+
+        <div class="result-layout">
+          <div class="result-image-wrap">
+            <img id="final-photo-img" alt="Hasil foto RuangKasa Booth" />
+          </div>
+          <div class="result-qr-panel">
+            <div class="qr-box">
+              <div id="qrcode"></div>
+            </div>
+            <p class="qr-caption" id="qr-status-text">
+              Scan kode QR ini menggunakan kamera HP untuk membuka &amp; menyimpan foto.
+            </p>
+            <div class="result-actions">
+              <button id="btn-download-again" class="btn btn-primary" type="button">Unduh Lagi ke Device</button>
+              <button id="btn-new-session" class="btn btn-secondary" type="button">Sesi Foto Baru</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: PHOTO DETAIL (HAPUS / KEMBALI) -->
+  <div id="photo-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h3 id="modal-title">Kelola Foto</h3>
+      <div class="modal-img-wrap">
+        <img id="modal-photo-preview" alt="Preview foto terpilih" />
+      </div>
+      <div class="modal-actions">
+        <button id="btn-modal-delete" class="btn btn-danger" type="button">Hapus Foto</button>
+        <button id="btn-modal-close" class="btn btn-secondary" type="button">Kembali</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADMIN LOGIN -->
+  <div id="admin-login-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="admin-login-title">
+    <div class="modal-card admin-login-card">
+      <h3 id="admin-login-title">Login Admin RuangKasa</h3>
+      <p class="modal-sub">Masuk untuk mengatur kunci template event &amp; watermark.</p>
+      <form id="admin-login-form" class="admin-form">
+        <label class="form-field">
+          <span>Username</span>
+          <input id="admin-username" type="text" placeholder="superadmin" autocomplete="username" required />
+        </label>
+        <label class="form-field">
+          <span>Password</span>
+          <input id="admin-password" type="password" placeholder="•••••" autocomplete="current-password" required />
+        </label>
+        <p id="admin-login-error" class="form-error hidden">Username atau password salah.</p>
+        <div class="modal-actions">
+          <button id="btn-admin-login-cancel" class="btn btn-secondary" type="button">Batal</button>
+          <button class="btn btn-primary" type="submit">Masuk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADMIN DASHBOARD -->
+  <div id="admin-dashboard-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="admin-dash-title">
+    <div class="modal-card admin-dashboard-card">
+      <div class="admin-dash-header">
+        <div>
+          <h3 id="admin-dash-title">Dashboard Pengaturan Photobooth</h3>
+          <p class="modal-sub">Kunci sesi event &amp; aktifkan watermark terjadwal.</p>
+        </div>
+        <button id="btn-admin-logout" class="btn-chip" type="button">Tutup / Logout</button>
+      </div>
+
+      <div class="admin-dash-grid">
+        <div class="admin-section">
+          <h4>1. Kunci Sesi Event</h4>
+          <label class="toggle-row">
+            <input id="admin-lock-enabled" type="checkbox" />
+            <span>Kunci template, grid &amp; jumlah foto untuk pengunjung</span>
+          </label>
+          <label class="form-field">
+            <span>Jumlah Foto Terkunci</span>
+            <select id="admin-lock-count">
+              <option value="2">2 Foto</option>
+              <option value="3">3 Foto</option>
+              <option value="4" selected>4 Foto</option>
+              <option value="6">6 Foto</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>Template Terkunci</span>
+            <select id="admin-lock-template">
+              <option value="pure-white">Pure White</option>
+              <option value="nebula-mist">Nebula Mist</option>
+              <option value="aurora-night">Aurora Night</option>
+              <option value="soft-lavender">Soft Lavender</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="admin-section">
+          <h4>2. Watermark Event Terjadwal</h4>
+          <label class="toggle-row">
+            <input id="admin-wm-enabled" type="checkbox" />
+            <span>Tampilkan watermark khusus event</span>
+          </label>
+          <label class="form-field">
+            <span>Teks Watermark</span>
+            <input id="admin-wm-text" type="text" placeholder="Contoh: RuangKasa x Nebula Fest 2026" />
+          </label>
+          <div class="form-row-2">
+            <label class="form-field">
+              <span>Mulai Aktif</span>
+              <input id="admin-wm-start" type="datetime-local" />
+            </label>
+            <label class="form-field">
+              <span>Berakhir</span>
+              <input id="admin-wm-end" type="datetime-local" />
+            </label>
+          </div>
+          <p class="form-hint">Kosongkan tanggal jika ingin watermark selalu aktif.</p>
+          <button id="btn-open-template-designer" class="btn btn-secondary" type="button">
+            🎨 Buka Desainer Template Event
+          </button>
+        </div>
+      </div>
+
+      <div class="admin-dash-footer">
+        <button id="btn-admin-reset" class="btn btn-secondary" type="button">Reset Default</button>
+        <button id="btn-admin-save" class="btn btn-primary" type="button">Simpan Pengaturan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADMIN VISUAL TEMPLATE DESIGNER -->
+  <div id="admin-designer-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="admin-designer-title">
+    <div class="modal-card admin-designer-card">
+      <div class="admin-dash-header">
+        <div>
+          <h3 id="admin-designer-title">Desainer Template Event</h3>
+          <p class="modal-sub">Pilih jumlah foto &amp; grid/strip, lalu atur posisi teks, emoticon, SVG, atau PNG.</p>
+        </div>
+        <button id="btn-designer-close" class="btn-chip" type="button">Tutup</button>
+      </div>
+
+      <div class="form-row-2" style="margin-bottom:14px">
+        <label class="form-field">
+          <span>Jumlah Foto</span>
+          <select id="designer-count-select">
+            <option value="2">2 Foto</option>
+            <option value="3">3 Foto</option>
+            <option value="4" selected>4 Foto</option>
+            <option value="6">6 Foto</option>
+          </select>
+        </label>
+        <label class="form-field">
+          <span>Bentuk Grid / Strip</span>
+          <select id="designer-grid-select"></select>
+        </label>
+      </div>
+
+      <div class="preview-workspace-split">
+        <div class="preview-canvas-col">
+          <div id="admin-preview-frame" class="preview-frame">
+            <div id="admin-preview-grid" class="preview-grid"></div>
+            <div id="admin-overlay-layer" class="sticker-layer"></div>
+            <div class="preview-brand-footer">
+              <span id="admin-preview-watermark-text">RuangKasa Booth</span>
+              <span>Event Preview</span>
+            </div>
+          </div>
+          <div id="admin-overlay-controls" class="sticker-controls hidden">
+            <span class="sticker-ctrl-label">Elemen terpilih:</span>
+            <button id="btn-admin-ov-smaller" class="btn-chip" type="button">Kecilkan (-)</button>
+            <button id="btn-admin-ov-bigger" class="btn-chip" type="button">Besarkan (+)</button>
+            <button id="btn-admin-ov-delete" class="btn-chip btn-chip-danger" type="button">Hapus</button>
+          </div>
+        </div>
+
+        <aside class="sticker-panel">
+          <div class="sticker-tabs admin-designer-tabs">
+            <button class="sticker-tab active" data-admin-tab="text" type="button">Teks</button>
+            <button class="sticker-tab" data-admin-tab="emoji" type="button">Emoticon</button>
+            <button class="sticker-tab" data-admin-tab="svg" type="button">SVG</button>
+            <button class="sticker-tab" data-admin-tab="png" type="button">PNG</button>
+          </div>
+
+          <div id="admin-tab-text" class="admin-tab-pane active">
+            <label class="form-field">
+              <span>Tulisan Event</span>
+              <input id="admin-text-input" type="text" placeholder="Contoh: #RuangKasa2026" />
+            </label>
+            <label class="form-field">
+              <span>Warna Teks</span>
+              <input id="admin-text-color" type="color" value="#0f172a" />
+            </label>
+            <button id="btn-admin-add-text" class="btn btn-primary" type="button" style="width:100%">+ Tambah Tulisan</button>
+          </div>
+
+          <div id="admin-tab-emoji" class="admin-tab-pane">
+            <div id="admin-palette-emoji" class="sticker-palette active"></div>
+          </div>
+
+          <div id="admin-tab-svg" class="admin-tab-pane">
+            <div id="admin-palette-svg" class="sticker-palette active"></div>
+          </div>
+
+          <div id="admin-tab-png" class="admin-tab-pane">
+            <p class="form-hint" style="margin-bottom:10px">Upload logo atau bingkai/stiker PNG transparan.</p>
+            <input id="admin-png-input" type="file" accept="image/png,image/*" hidden />
+            <button id="btn-admin-upload-png" class="btn btn-primary" type="button" style="width:100%">📁 Pilih File PNG</button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="admin-dash-footer" style="margin-top:20px">
+        <button id="btn-admin-clear-overlays" class="btn btn-secondary" type="button">Hapus Semua Elemen</button>
+        <button id="btn-admin-save-overlays" class="btn btn-primary" type="button">Simpan Desain Template</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Canvas for Final High-Res Composition -->
+  <canvas id="composite-canvas" hidden></canvas>
+  <canvas id="capture-canvas" hidden></canvas>
+
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
