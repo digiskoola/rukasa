@@ -59,6 +59,60 @@
       swatch: "linear-gradient(135deg, #f3e8ff 0%, #c4b5fd 100%)",
       border: "#d8b4fe",
     },
+    {
+      id: "sunset",
+      name: "Sunset",
+      bg: "linear-gradient(145deg, #fff1f2 0%, #ffedd5 55%, #fef3c7 100%)",
+      canvasGrad: ["#fff1f2", "#ffedd5", "#fef3c7"],
+      text: "#7c2d12",
+      swatch: "linear-gradient(135deg, #fb7185 0%, #fb923c 55%, #facc15 100%)",
+      border: "#fdba74",
+    },
+    {
+      id: "sunrise",
+      name: "Sunrise",
+      bg: "linear-gradient(145deg, #fef9c3 0%, #fce7f3 55%, #e0f2fe 100%)",
+      canvasGrad: ["#fef9c3", "#fce7f3", "#e0f2fe"],
+      text: "#831843",
+      swatch: "linear-gradient(135deg, #fde047 0%, #f9a8d4 55%, #7dd3fc 100%)",
+      border: "#fbcfe8",
+    },
+    {
+      id: "burgundy",
+      name: "Burgundy",
+      bg: "linear-gradient(145deg, #4c0519 0%, #881337 60%, #9f1239 100%)",
+      canvasGrad: ["#4c0519", "#881337", "#9f1239"],
+      text: "#fff1f2",
+      swatch: "linear-gradient(135deg, #4c0519 0%, #881337 55%, #be123c 100%)",
+      border: "#9f1239",
+    },
+    {
+      id: "teal",
+      name: "Teal",
+      bg: "linear-gradient(145deg, #f0fdfa 0%, #ccfbf1 55%, #cffafe 100%)",
+      canvasGrad: ["#f0fdfa", "#ccfbf1", "#cffafe"],
+      text: "#134e4a",
+      swatch: "linear-gradient(135deg, #2dd4bf 0%, #0d9488 60%, #0891b2 100%)",
+      border: "#5eead4",
+    },
+    {
+      id: "rose-gold",
+      name: "Rose Gold",
+      bg: "linear-gradient(145deg, #fff5f5 0%, #ffe4e6 55%, #fde8d7 100%)",
+      canvasGrad: ["#fff5f5", "#ffe4e6", "#fde8d7"],
+      text: "#6b2137",
+      swatch: "linear-gradient(135deg, #fda4af 0%, #e5a99c 55%, #f3d1b0 100%)",
+      border: "#fecdd3",
+    },
+    {
+      id: "emerald-night",
+      name: "Emerald Night",
+      bg: "linear-gradient(145deg, #022c22 0%, #064e3b 60%, #0f766e 100%)",
+      canvasGrad: ["#022c22", "#064e3b", "#0f766e"],
+      text: "#ecfdf5",
+      swatch: "linear-gradient(135deg, #022c22 0%, #059669 60%, #14b8a6 100%)",
+      border: "#047857",
+    },
   ];
 
   // === Sticker Catalog (Emoji & Free Inline SVG) ===
@@ -1138,7 +1192,7 @@
 
     let qrTarget = window.location.href;
     let qrMessage =
-      "Foto sudah tersimpan di perangkat ini. Untuk scan & unduh langsung di HP lain saat online, hubungkan CLOUDFLARE_UPLOAD_ENDPOINT (R2 + Worker).";
+      "Foto sudah tersimpan di perangkat ini. Scan QR untuk membuka link unduhan.";
 
     if (CLOUDFLARE_UPLOAD_ENDPOINT) {
       try {
@@ -1148,9 +1202,11 @@
           body: JSON.stringify({ image: dataUrl }),
         });
         const data = await res.json();
-        if (data.url) {
+        if (res.ok && data.url) {
           qrTarget = data.url;
           qrMessage = "Scan kode QR ini menggunakan kamera HP untuk langsung mengunduh fotomu!";
+        } else {
+          qrMessage = `Foto tersimpan di perangkat. Server QR belum siap (${data.error || res.status}).`;
         }
       } catch {
         qrMessage = "Gagal mengunggah ke server QR. Foto tetap tersimpan di perangkat ini.";
